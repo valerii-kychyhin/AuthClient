@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FluformApp.Views.Auth.RegisterPage"
+             Title="Register">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="12">
+            <Label Text="Register" FontSize="24" HorizontalOptions="Center" />
+
+            <Label Text="First name" />
+            <Entry Text="{Binding FirstName}" Placeholder="First name" />
+
+            <Label Text="Last name" />
+            <Entry Text="{Binding LastName}" Placeholder="Last name" />
+
+            <Label Text="Email" />
+            <Entry Text="{Binding Email}" Keyboard="Email" Placeholder="email@example.com" />
+
+            <Label Text="Password" />
+            <Entry Text="{Binding Password}" IsPassword="True" />
+
+            <Label Text="Confirm password" />
+            <Entry Text="{Binding PasswordConfirmation}" IsPassword="True" />
+
+            <Button Text="Register" Command="{Binding RegisterCommand}" IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBoolConverter}}" />
+
+            <ActivityIndicator IsRunning="{Binding IsBusy}" IsVisible="{Binding IsBusy}" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
+
